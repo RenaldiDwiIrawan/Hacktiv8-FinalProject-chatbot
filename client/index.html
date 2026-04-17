@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bertani keREN - Konsultasi Pertanian Berkelanjutan</title>
+
+  <meta name="description" content="AI pertanian untuk rekomendasi tanaman, pest control, dan prediksi cuaca mikro." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="bg-decoration"></div>
+
+  <div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Riwayat konsultasi">
+      <div class="sidebar-header">
+        <span class="leaf-icon">🌿</span>
+        <h2>Bertani keREN</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">KONSULTASI TERBARU</div>
+        <a href="#" class="nav-item active">Sawah Padi Subak</a>
+        <a href="#" class="nav-item">Kebun Cabai</a>
+        <a href="#" class="nav-item">Hama Wereng</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">👨‍🌾</div>
+          <div class="user-info">
+            <strong>Pak Tani Jaya</strong>
+            <span>Premium</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="chat-main">
+
+      <!-- HEADER -->
+      <header class="chat-header">
+        <div class="header-info">
+          <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+          <div class="bot-identity">
+            <h3>Renn Assistant</h3>
+            <div class="online-status">
+              <span class="dot"></span> Online
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn">⚙️</button>
+          <button class="icon-btn">❓</button>
+        </div>
+      </header>
+
+      <!-- CHAT -->
+      <section id="chat-box" class="chat-display">
+
+        <!-- BOT MESSAGE -->
+        <div class="message bot">
+          <div class="msg-content">
+            <p>Selamat pagi Pak Tani 👨‍🌾</p>
+
+            <div class="insight-card">
+              <h4>📊 Insight Lahan Hari Ini</h4>
+              <ul>
+                <li>🌱 Tanam palawija di area kering</li>
+                <li>🐛 Risiko kutu daun meningkat</li>
+                <li>🌦️ Hujan ringan sore</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- TYPING INDICATOR -->
+      <div id="typing" class="typing-indicator hidden">
+        botkeREN sedang menganalisis data lahan...
+      </div>
+
+      <!-- QUICK ACTION -->
+      <div class="pills-container">
+        <button class="pill" onclick="sendQuickAction('Rekomendasi tanaman musim ini')">🌱 Tanaman</button>
+        <button class="pill" onclick="sendQuickAction('Cara pestisida alami')">🧪 Pest Control</button>
+        <button class="pill" onclick="sendQuickAction('Cek cuaca lahan')">🌦️ Cuaca</button>
+      </div>
+
+      <!-- INPUT -->
+      <footer class="chat-input-area">
+        <form id="chat-form" class="input-form">
+          <div class="input-group">
+
+            <button type="button" class="attach-btn">📷</button>
+
+            <input type="text" id="user-input" placeholder="Tanya tentang tanaman, hama, atau cuaca..." required />
+
+            <button type="submit" class="submit-btn">
+              ➤
+            </button>
+
+          </div>
+        </form>
+
+        <div class="disclaimer">
+          Data berbasis AI & sensor agrikultur (estimasi)
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    function sendQuickAction(text) {
+      const input = document.getElementById('user-input');
+      input.value = text;
+      document.getElementById('chat-form')
+        .dispatchEvent(new Event('submit'));
+    }
+  </script>
+</body>
+
+</html>
